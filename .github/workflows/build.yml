@@ -1,0 +1,15 @@
+name: Build WAKED
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o -j '*.zip'
+          xcrun -sdk iphoneos clang++ -arch arm64 -miphoneos-version-min=15.0 -std=c++20 -fobjc-arc -dynamiclib -O2 -framework UIKit -framework Foundation -framework QuartzCore -framework CoreGraphics -install_name @rpath/WAKED.dylib Waked.mm -o WAKED.dylib
+          codesign -f -s - WAKED.dylib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WAKED
+          path: WAKED.dylib
