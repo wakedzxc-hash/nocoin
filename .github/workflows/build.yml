@@ -6,8 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          curl -L -o libdobby_fixed.a https://raw.githubusercontent.com/Lynnette177/jbnjb-hook-framework/main/libdobby_fixed.a
           unzip -o -j '*.zip'
-          xcrun -sdk iphoneos clang++ -arch arm64 -miphoneos-version-min=15.0 -std=c++20 -fobjc-arc -dynamiclib -O2 -framework UIKit -framework Foundation -framework QuartzCore -framework CoreGraphics -install_name @rpath/WAKED.dylib Waked.mm -o WAKED.dylib
+          xcrun -sdk iphoneos clang++ -arch arm64 -miphoneos-version-min=15.0 -std=c++20 -fobjc-arc -dynamiclib -O2 -framework UIKit -framework Foundation -framework QuartzCore -framework CoreGraphics -install_name @rpath/WAKED.dylib Waked.mm libdobby_fixed.a -o WAKED.dylib
           codesign -f -s - WAKED.dylib
       - uses: actions/upload-artifact@v4
         with:
